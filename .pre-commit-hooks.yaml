@@ -4,6 +4,12 @@
   entry: lint-shell-portability
   types: [shell]
 
+- id: lint-docker-rm-volumes
+  name: docker rm must pass -v (otherwise image VOLUMEs leak as anonymous volumes)
+  language: pygrep
+  entry: '^[^#]*\bdocker\s+(container\s+)?rm\b(?![^#;&|]*\s(-[a-zA-Z]*v[a-zA-Z]*|--volumes)\b)'
+  types_or: [shell, yaml]
+
 - id: lint-no-chinese
   name: No Chinese characters in source
   language: python
